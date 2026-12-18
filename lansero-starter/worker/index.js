@@ -67,6 +67,21 @@ async function handleContact(request, env) {
 // Pages pass through here so every visitor and search engine ends up on one address,
 // https://lansero.se, and gets the same safety headers. Hashed files skip the Worker.
 const SITE_HOST = 'lansero.se'
+
+// Pages from the earlier site that Google still knows. Each one moves for good to the page
+// that now covers the same thing, so its search value follows instead of ending in a 404.
+const MOVED = {
+  '/ny-hemsida-foretag': '/webbdesign',
+  '/hemsida-for-foretag': '/webbdesign',
+  '/hemsida-for-hantverkare': '/webbdesign',
+  '/hemsida-for-byggforetag': '/webbdesign',
+  '/hemsida-for-frisor': '/webbdesign',
+  '/hemsida-for-massor': '/webbdesign',
+  '/hemsida-for-konsult': '/webbdesign',
+  '/hemsida-pris': '/pris',
+  '/projekt': '/exempel',
+  '/om-lansero': '/om-oss',
+}
 const PAGE_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -84,6 +99,9 @@ export default {
       url.hostname = SITE_HOST
       return Response.redirect(url.toString(), 301)
     }
+
+    const moved = MOVED[url.pathname.replace(/\/+$/, '').toLowerCase()]
+    if (moved) return new Response(null, { status: 301, headers: { Location: moved + url.search, ...PAGE_HEADERS } })
 
     if (url.pathname === '/api/contact') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405)
