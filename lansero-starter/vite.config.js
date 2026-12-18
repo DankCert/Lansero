@@ -50,9 +50,35 @@ function seoFiles() {
   }
 }
 
-export default defineConfig({
-  plugins: [react(), seoFiles()],
+// The headings and the 3D words use Clash Display, so the page asks for it before the CSS arrives.
+function preloadFonts() {
+  return {
+    name: 'preload-fonts',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const fonts = Object.keys(ctx.bundle || {}).filter((f) => /clash-display-\d+-[\w-]+\.woff2$/.test(f))
+        const links = fonts.map((f) => `    <link rel="preload" href="/${f}" as="font" type="font/woff2" crossorigin />`)
+        return links.length ? html.replace('</title>', '</title>\n' + links.join('\n')) : html
+      },
+    },
+  }
+}
+
+export default defineConfig(({ isSsrBuild }) => ({
+  plugins: [react(), seoFiles(), preloadFonts()],
   server: {
     proxy: { '/api': 'http://localhost:8787' },
   },
-})
+  // longer hashes than the default: file names from the deploy of 18 December change,
+  // so no browser keeps a missing-file answer it cached for one of them
+  build: isSsrBuild ? {} : {
+    rollupOptions: {
+      output: {
+        entryFileNames: 'assets/[name]-[hash:10].js',
+        chunkFileNames: 'assets/[name]-[hash:10].js',
+        assetFileNames: 'assets/[name]-[hash:10][extname]',
+      },
+    },
+  },
+}))

@@ -94,6 +94,11 @@ export default {
     const res = await env.ASSETS.fetch(request)
     const out = new Response(res.body, res)
     for (const [k, v] of Object.entries(PAGE_HEADERS)) out.headers.set(k, v)
+    // Hashed file names never change content, so a found file may be kept for a year.
+    // A missing one must not be kept at all: right after a deploy a file can be missing for a moment.
+    if (res.status === 200 && url.pathname.startsWith('/assets/')) out.headers.set('Cache-Control', 'public, max-age=31536000, immutable')
+    else if (res.status === 200 && url.pathname.startsWith('/demos/')) out.headers.set('Cache-Control', 'public, max-age=604800')
+    else if (res.status >= 400) out.headers.set('Cache-Control', 'no-store')
     return out
   },
 }
