@@ -82,8 +82,9 @@ export default function App() {
       <ScrollManager />
       {isHome ? routes : (
         <>
+          <a className="skip" href="#main">Hoppa till innehållet</a>
           <SiteNav />
-          <main className="pg">{routes}</main>
+          <main className="pg" id="main" tabIndex={-1}>{routes}</main>
           <SiteFooter />
         </>
       )}

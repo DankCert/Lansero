@@ -64,15 +64,36 @@ async function handleContact(request, env) {
   return json({ ok: true })
 }
 
+// Pages pass through here so every visitor and search engine ends up on one address,
+// https://lansero.se, and gets the same safety headers. Hashed files skip the Worker.
+const SITE_HOST = 'lansero.se'
+const PAGE_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
+  'Strict-Transport-Security': 'max-age=31536000',
+}
+
 export default {
   async fetch(request, env) {
-    const { pathname } = new URL(request.url)
+    const url = new URL(request.url)
 
-    if (pathname === '/api/contact') {
+    if (url.hostname === 'www.' + SITE_HOST || (url.hostname === SITE_HOST && url.protocol === 'http:')) {
+      url.protocol = 'https:'
+      url.hostname = SITE_HOST
+      return Response.redirect(url.toString(), 301)
+    }
+
+    if (url.pathname === '/api/contact') {
       if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405)
       return handleContact(request, env)
     }
+    if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404)
 
-    return json({ ok: false, error: 'not_found' }, 404)
+    const res = await env.ASSETS.fetch(request)
+    const out = new Response(res.body, res)
+    for (const [k, v] of Object.entries(PAGE_HEADERS)) out.headers.set(k, v)
+    return out
   },
 }

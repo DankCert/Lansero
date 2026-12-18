@@ -6,7 +6,12 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*"]
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/fonts/*",
+      "!/demos/*"
+    ]
   },
   "vars": {
     "CONTACT_TO": "kontakt@lansero.se",

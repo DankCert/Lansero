@@ -1,6 +1,12 @@
 /* Every page but the 3D home page. Same tokens as the home page (studio/site/styles.css):
    black, hairlines, Clash Display headings, one yellow accent. */
 
+/* ---------- skip link for keyboard users ---------- */
+.skip{position:fixed;left:16px;top:-64px;z-index:60;padding:12px 18px;border-radius:999px;background:var(--y);color:#0b0b0b;
+  font-family:var(--mono);font-size:13px;transition:top .2s var(--ease)}
+.skip:focus{top:16px}
+.pg:focus{outline:none}
+
 /* ---------- menu bar on the other pages ---------- */
 .nav.site{opacity:1;animation:none}
 .links a.active{color:var(--ink)}

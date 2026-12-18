@@ -1,5 +1,5 @@
-@font-face{font-family:"Clash Display";src:url("../fonts/clash-display-500.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Clash Display";src:url("../fonts/clash-display-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Clash Display";src:url("/fonts/clash-display-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Clash Display";src:url("/fonts/clash-display-600.woff2") format("woff2");font-weight:600;font-display:swap}
 :root{
   --bg:#050505; --ink:#F2F1EC; --soft:rgba(242,241,236,.68); --mute:rgba(242,241,236,.42); --line:rgba(242,241,236,.1);
   --y:#F4DA40; --y2:#F7E68A; --navy:#101820;
@@ -249,6 +249,6 @@ button.btn{border:0;cursor:pointer;font:inherit}
   .panel .work{padding:10px 0 9px;gap:1px 12px;grid-template-columns:minmax(0,1fr)}
   .panel .work h3{font-size:19px}
   .panel .work .url{font-size:10.5px}
-  .panel .work p{font-size:12.5px}
+  .panel .work p{display:none}
   .sheet{border-left:0}
 }

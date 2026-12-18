@@ -78,7 +78,7 @@ export function buildContent(path, aspect, mobile) {
     { id: 'hero', text: 'Lansero', position: v(0, 0, -1.6), quaternion: new Quaternion(),
       width: 2 * fr[0].halfW(D0) * (mobile ? 0.82 : 0.86), fade: [-1, -1, 0.45, 0.7], ready: true },
     { id: 'hello', textKey: 'hello', position: v(0, 0, -2.4), quaternion: new Quaternion(),
-      width: 2 * fr[5].halfW(9.4) * (mobile ? 0.74 : 0.74), fade: [4.5, 4.9, 9, 9] },
+      width: 2 * fr[5].halfW(9.4) * (mobile ? 0.5 : 0.74), fade: [4.5, 4.9, 9, 9] },
   ]
   // at the text stops a word sits right behind the glass, so the glass always bends a word
   const behind = (id, k, textKey, back, wDesk, wMob) => {
