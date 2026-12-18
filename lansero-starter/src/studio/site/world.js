@@ -119,7 +119,8 @@ export function pageWords(text, path, aspect, mobile) {
   const p = v(0, 0, -4.2)
   const D = p.distanceTo(cam)
   const len = Math.max(text.length, 5)
-  const share = mobile ? Math.min(0.9, 0.11 * len) : Math.min(0.44, 0.056 * len)
+  // on a narrow screen that is not a phone (a tablet held upright) the word shrinks so it stays inside
+  const share = mobile ? Math.min(0.9, 0.11 * len) : Math.min(0.44, 0.056 * len) * Math.min(Math.max(aspect / 1.5, 0.62), 1)
   return [{ id: 'page', text, position: p, quaternion: fr.face(p), dim: 0.62, ready: true,
     width: 2 * fr.halfW(D) * share, fade: [-1, -1, 99, 99] }]
 }
