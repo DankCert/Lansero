@@ -125,7 +125,6 @@ export function SiteFooter() {
           </div>
         </nav>
       </div>
-      <p className="sf-word" aria-hidden="true">Lansero</p>
       <div className="foot">
         <span>© {new Date().getFullYear()} Lansero</span>
         <span>{sv ? 'Designstudio för webbdesign, hemsidor och logotyper' : 'Design studio for web design, websites and logos'}</span>
