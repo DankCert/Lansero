@@ -31,7 +31,7 @@ function PrivacySv() {
         <li>Namn, e-postadress och telefonnummer när du kontaktar oss.</li>
         <li>Det du skriver till oss, till exempel en beskrivning av ditt projekt.</li>
         <li>Företagsnamn, adress och faktureringsuppgifter om du blir kund.</li>
-        <li>Material du skickar till oss för hemsidan, som texter och bilder.</li>
+        <li>Material du skickar till oss för hemsidan eller designen, som texter och bilder.</li>
       </ul>
 
       <h2>Varför vi använder dem</h2>
@@ -73,12 +73,11 @@ function PrivacySv() {
 
       <h2>Kakor och besöksstatistik</h2>
       <p>
-        Den här webbplatsen använder inga kakor. För att se hur sidan används
-        mäter vi besök med Cloudflare Web Analytics. Verktyget sparar inget i
-        din webbläsare och känner inte igen dig mellan besök. Vi ser bara
-        samlad statistik, till exempel vilka sidor som besöks, vilken sida
-        besökaren kom från, typ av webbläsare, land och hur snabbt sidan laddar.
-        Vi gör det med stöd av vårt berättigade intresse av att förbättra sidan.
+        Den här webbplatsen använder inga kakor och inga spårningsskript. Vi ser
+        bara samlad statistik från Cloudflare, som driver sidan, till exempel hur
+        många besök sidan får och från vilka länder. Statistiken bygger på
+        tekniska loggar och visar inte vem du är. Vi gör det med stöd av vårt
+        berättigade intresse av att förbättra sidan.
       </p>
       <p>
         Sidan drivs av Cloudflare, som också är vårt webbhotell. Cloudflare kan
@@ -141,7 +140,7 @@ function PrivacyEn() {
         <li>Your name, email address and phone number when you contact us.</li>
         <li>What you write to us, for example a description of your project.</li>
         <li>Company name, address and billing details if you become a client.</li>
-        <li>Material you send us for the website, such as texts and images.</li>
+        <li>Material you send us for the website or design work, such as texts and images.</li>
       </ul>
 
       <h2>Why we use it</h2>
@@ -184,13 +183,11 @@ function PrivacyEn() {
 
       <h2>Cookies and visitor statistics</h2>
       <p>
-        This website does not use cookies. To see how the site is used, we
-        measure visits with Cloudflare Web Analytics. The tool stores nothing
-        in your browser and does not recognise you between visits. We only see
-        aggregated statistics, for example which pages are visited, which page
-        the visitor came from, the type of browser, the country and how fast
-        the page loads. We do this on the basis of our legitimate interest in
-        improving the site.
+        This website does not use cookies or tracking scripts. We only see
+        aggregated statistics from Cloudflare, which runs the site, for example
+        how many visits the site gets and from which countries. The statistics
+        are based on technical logs and do not show who you are. We do this on
+        the basis of our legitimate interest in improving the site.
       </p>
       <p>
         The site runs on Cloudflare, which is also our web host. Cloudflare may

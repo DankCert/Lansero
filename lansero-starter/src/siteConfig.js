@@ -21,4 +21,4 @@ export const PRICE_MONTHLY = '499 kr/mån'
 // Token from Cloudflare dashboard → Web Analytics → Add a site → Manage site. Empty turns analytics off.
 export const CF_ANALYTICS_TOKEN = ''
 
-export const LEGAL_UPDATED = '2026-09-24'
+export const LEGAL_UPDATED = '2026-12-18'

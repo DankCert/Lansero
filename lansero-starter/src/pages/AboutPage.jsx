@@ -10,7 +10,7 @@ const T = {
     lead: 'Lansero skräddarsyr hemsidor, logotyper och design efter varje kund. Inga färdiga mallar.',
     start: 'Starta ett projekt', work: 'Se våra arbeten',
     aboutLabel: 'Om Lansero', aboutTitle: 'Vi utgår från ditt företag.',
-    doLabel: 'Det här gör vi', doTitle: 'Tre saker, gjorda ordentligt.',
+    doLabel: 'Det här gör vi', doTitle: 'Hemsidor och design, gjort ordentligt.',
     do: [
       { title: 'Webbdesign', meta: 'Hemsidor', to: '/webbdesign', text: 'Skräddarsydda hemsidor, webbutiker och bokningssidor.' },
       { title: 'Logotyper', meta: 'Design', to: '/logotyper', text: 'Teamlogos, maskotar och företagsmärken, i 3D om du vill.' },
@@ -22,7 +22,7 @@ const T = {
     lead: 'Lansero tailor-makes websites, logos and design for every client. No ready-made templates.',
     start: 'Start a project', work: 'See our work',
     aboutLabel: 'About Lansero', aboutTitle: 'We start from your business.',
-    doLabel: 'What we do', doTitle: 'Three things, done properly.',
+    doLabel: 'What we do', doTitle: 'Websites and design, done properly.',
     do: [
       { title: 'Web design', meta: 'Websites', to: '/webbdesign', text: 'Tailor-made websites, online shops and booking sites.' },
       { title: 'Logos', meta: 'Design', to: '/logotyper', text: 'Team logos, mascots and company marks, in 3D if you like.' },

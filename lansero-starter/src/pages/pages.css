@@ -10,10 +10,9 @@
 /* ---------- menu bar on the other pages ---------- */
 .nav.site{opacity:1;animation:none}
 .links a.active{color:var(--ink)}
-.menu-btn{display:none;width:44px;height:44px;border-radius:999px;border:1px solid rgba(242,241,236,.2);place-items:center;font-size:18px;
+.menu-btn{display:grid;width:44px;height:44px;border-radius:999px;border:1px solid rgba(242,241,236,.2);place-items:center;font-size:18px;
   color:var(--ink);transition:border-color .2s var(--ease),color .2s var(--ease)}
 .menu-btn:hover{border-color:var(--y);color:var(--y)}
-@media (max-width:1080px){ .menu-btn{display:grid} }
 
 /* ---------- full-screen menu ---------- */
 .menu{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;
@@ -74,7 +73,7 @@ html.menu-open{overflow:hidden}
 .pg-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .pg-facts>div{border-top:1px solid var(--line);padding-top:20px}
 .pg-facts b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(28px,2.6vw,42px);line-height:1.05;letter-spacing:-.025em;
-  color:var(--y);font-variant-numeric:tabular-nums;white-space:nowrap}
+  color:var(--y);font-variant-numeric:tabular-nums;text-wrap:balance}
 .pg-facts span{display:block;color:var(--mute);font-size:14px;line-height:1.5;margin-top:12px}
 .pg-more{display:inline-block;margin-top:44px}
 
@@ -202,7 +201,7 @@ html.menu-open{overflow:hidden}
   .sf-top{grid-template-columns:minmax(0,1fr);padding:0 22px}
   .sf-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sf-nav div:last-child{grid-column:1/-1;flex-direction:row;gap:20px}
-  .foot-links{font-size:10.5px;gap:6px 16px}
+  .foot-links{font-size:12px;gap:8px 16px}
 }
 @media (prefers-reduced-motion:reduce){
   .pg-in,.page-world,.faq details[open] p{animation:none}

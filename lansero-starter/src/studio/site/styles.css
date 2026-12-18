@@ -58,6 +58,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .is-ready .hero-bottom>:nth-child(1){animation-delay:.9s}
 .is-ready .hero-bottom>:nth-child(2){animation-delay:1.05s}
 
+/* a quiet cue that the page moves when you scroll; gone after the first bit of scroll */
+.hero{position:relative}
+.scroll-hint{position:absolute;left:50%;bottom:clamp(14px,2.4vh,24px);transform:translateX(-50%);display:grid;justify-items:center;gap:10px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);pointer-events:none;
+  opacity:clamp(0, calc(var(--hero, 1) * 4 - 3), 1)}
+.scroll-hint>*{opacity:0}
+.is-ready .scroll-hint>*{animation:fadeIn 1.2s var(--ease) 1.9s both}
+.scroll-hint i{display:block;width:1px;height:32px;background:rgba(242,241,236,.14);position:relative;overflow:hidden}
+.scroll-hint i::after{content:'';position:absolute;left:0;top:0;width:1px;height:12px;background:rgba(242,241,236,.75);
+  animation:hintLine 2.4s var(--ease) infinite}
+@keyframes hintLine{from{transform:translateY(-12px)}to{transform:translateY(32px)}}
+
+/* desktop: the page links stay out of the way and show when you point at the bar */
+@media (min-width:1081px) and (hover:hover){
+  .nav .links a{opacity:0;transform:translateY(-6px);pointer-events:none;
+    transition:opacity .25s var(--ease),transform .25s var(--ease),color .2s var(--ease)}
+  .nav:hover .links a,.nav:focus-within .links a{opacity:1;transform:none;pointer-events:auto;
+    transition-duration:.45s,.45s,.2s}
+  .nav:hover .links a:nth-child(2),.nav:focus-within .links a:nth-child(2){transition-delay:40ms,40ms,0s}
+  .nav:hover .links a:nth-child(3),.nav:focus-within .links a:nth-child(3){transition-delay:80ms,80ms,0s}
+  .nav:hover .links a:nth-child(4),.nav:focus-within .links a:nth-child(4){transition-delay:120ms,120ms,0s}
+  .nav:hover .links a:nth-child(5),.nav:focus-within .links a:nth-child(5){transition-delay:160ms,160ms,0s}
+  .nav:hover .links a:nth-child(6),.nav:focus-within .links a:nth-child(6){transition-delay:200ms,200ms,0s}
+}
+
 /* the flight: empty on purpose, the world is the content */
 .track{pointer-events:none}
 .overlay main{pointer-events:none}
@@ -125,6 +150,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 @media (max-width:1080px){ .links{display:none} }
 @media (max-width:800px){
+  .hero{padding-bottom:88px}
   .hero-bottom{grid-template-columns:1fr;gap:22px}
   .hero-side{justify-self:start}
   .nav .btn{display:none}
@@ -142,10 +168,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .cap p{margin:4px 0 6px}
   .end-in{grid-template-columns:1fr;gap:20px}
   .end-r{justify-items:start}
-  .foot{font-size:10.5px;gap:8px}
+  .foot{font-size:11.5px;gap:8px}
 }
 @media (prefers-reduced-motion:reduce){
-  .state .rot span,.loader-word,.loader-line i{animation:none}
+  .state .rot span,.loader-word,.loader-line i,.scroll-hint i::after{animation:none}
 }
 
 /* ---------- the text of each stop: no boxes, type straight on the world ---------- */
@@ -248,7 +274,7 @@ button.btn{border:0;cursor:pointer;font:inherit}
   .panel .works{margin-top:18px}
   .panel .work{padding:10px 0 9px;gap:1px 12px;grid-template-columns:minmax(0,1fr)}
   .panel .work h3{font-size:19px}
-  .panel .work .url{font-size:10.5px}
+  .panel .work .url{font-size:11.5px}
   .panel .work p{display:none}
   .sheet{border-left:0}
 }

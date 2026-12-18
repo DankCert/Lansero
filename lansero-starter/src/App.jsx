@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { SiteNav, SiteFooter } from './studio/site/chrome.jsx'
 import { input } from './studio/engine/input.js'
@@ -51,6 +51,25 @@ function ScrollManager() {
   return null
 }
 
+// A tab opened before a deploy keeps running the old code when you click to another page,
+// so it would show the old design. On a page change (at most once a minute) ask which build
+// is live, and if it is newer, load the page fresh.
+let lastCheck = Date.now()
+function FreshBuild() {
+  const { pathname } = useLocation()
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) { first.current = false; return }
+    if (import.meta.env.DEV || Date.now() - lastCheck < 60000) return
+    lastCheck = Date.now()
+    fetch('/version.json', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { if (j?.v && j.v !== __BUILD__) window.location.reload() })
+      .catch(() => {})
+  }, [pathname])
+  return null
+}
+
 export default function App() {
   const { pathname } = useLocation()
   const isDemo = ROUTES.some((r) => r.demo && r.path === pathname)
@@ -61,6 +80,7 @@ export default function App() {
     return (
       <div className="legacy">
         <ScrollManager />
+        <FreshBuild />
         <Routes>
           {ROUTES.filter((r) => r.demo).map(({ path }) => {
             const Page = PAGES[path]
@@ -85,6 +105,7 @@ export default function App() {
   return (
     <>
       <ScrollManager />
+      <FreshBuild />
       {isHome ? routes : (
         <>
           <a className="skip" href="#main">{sv ? 'Hoppa till innehållet' : 'Skip to content'}</a>

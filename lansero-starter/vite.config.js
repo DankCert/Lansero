@@ -68,8 +68,21 @@ function preloadFonts() {
   }
 }
 
+// Every build gets an id. The client bundle knows its own id and /version.json holds the
+// id of what is live, so a tab left open across a deploy can tell it runs old code.
+const BUILD_ID = Date.now().toString(36)
+function buildVersion(isSsrBuild) {
+  return {
+    name: 'build-version',
+    generateBundle() {
+      if (!isSsrBuild) this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ v: BUILD_ID }) })
+    },
+  }
+}
+
 export default defineConfig(({ isSsrBuild }) => ({
-  plugins: [react(), seoFiles(), preloadFonts()],
+  plugins: [react(), seoFiles(), preloadFonts(), buildVersion(isSsrBuild)],
+  define: { __BUILD__: JSON.stringify(BUILD_ID) },
   server: {
     proxy: { '/api': 'http://localhost:8787' },
   },

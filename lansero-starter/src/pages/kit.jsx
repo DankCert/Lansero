@@ -77,10 +77,13 @@ export function Rows({ items }) {
   )
 }
 
+// a price like "4 900 kr" or "499 SEK/mo" must not break across lines
+const keepTogether = (s) => s.replace(/(\d) (?=\d)/g, '$1\u00a0').replace(/(\d) (?=kr|SEK)/g, '$1\u00a0')
+
 export function Facts({ items }) {
   return (
     <div className="pg-facts">
-      {items.map(([n, d]) => <div key={n}><b>{n}</b><span>{d}</span></div>)}
+      {items.map(([n, d]) => <div key={n}><b>{keepTogether(n)}</b><span>{d}</span></div>)}
     </div>
   )
 }
@@ -101,7 +104,7 @@ export function Faq({ items }) {
 
 const CTA = {
   sv: { title: 'Har du ett projekt i tankarna?', text: 'Berätta vad du behöver så får du ett förslag och ett fast pris tillbaka, gratis.', quote: 'Få ett gratis prisförslag', work: 'Se våra arbeten' },
-  en: { title: 'Got a project in mind?', text: 'Tell us what you need and you get a proposal and a fixed price back, free.', quote: 'Get a free quote', work: 'See our work' },
+  en: { title: 'Got a project in mind?', text: 'Tell us what you need and you’ll get a proposal and a fixed price back, free.', quote: 'Get a free quote', work: 'See our work' },
 }
 
 export function Cta({ title, text }) {

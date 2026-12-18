@@ -14,7 +14,7 @@ function TermsSv() {
   return (
     <LegalPage
       title="Allmänna villkor"
-      intro={`Villkoren gäller när du anlitar ${COMPANY.name}${COMPANY.orgNumber ? ` (org.nr ${COMPANY.orgNumber})` : `, som drivs av ${COMPANY.owner}`}, för att ta fram en hemsida eller för tjänster som hosting och support. Står något annat i din offert eller ditt avtal gäller det före villkoren.`}
+      intro={`Villkoren gäller när du anlitar ${COMPANY.name}${COMPANY.orgNumber ? ` (org.nr ${COMPANY.orgNumber})` : `, som drivs av ${COMPANY.owner}`}, för att ta fram en hemsida, en logotyp eller annan design, eller för tjänster som hosting och support. Står något annat i din offert eller ditt avtal gäller det före villkoren.`}
     >
       <h2>1. Offert och avtal</h2>
       <p>
@@ -39,17 +39,18 @@ function TermsSv() {
 
       <h2>3. Det här behöver vi från dig</h2>
       <p>
-        Du ansvarar för att skicka texter, bilder, logotyper och annat material
-        som ska finnas på sidan i tid. Du ansvarar också för att du har rätt att
+        Du ansvarar för att i tid skicka texter, bilder, logotyper och annat
+        material som ska användas i uppdraget. Du ansvarar också för att du har rätt att
         använda materialet. Blir materialet försenat kan leveransen flyttas
         fram lika mycket.
       </p>
 
       <h2>4. Leverans och godkännande</h2>
       <p>
-        Du får se sidan och lämna synpunkter innan den publiceras. Vi arbetar
-        med sidan tills du är nöjd, inom ramen för det som ingår i offerten.
-        När du har godkänt sidan publicerar vi den.
+        Du får se sidan eller designen och lämna synpunkter innan den publiceras
+        eller levereras. Vi arbetar med den tills du är nöjd, inom ramen för det
+        som ingår i offerten. När du har godkänt den publicerar eller levererar
+        vi den.
       </p>
 
       <h2>5. Vem som äger vad</h2>
@@ -57,7 +58,7 @@ function TermsSv() {
         När hela beloppet är betalt har du full rätt att använda hemsidan,
         designen och innehållet vi har gjort åt dig. Vi får återanvända
         allmänna tekniska lösningar och kodbitar i andra uppdrag. Vi får också
-        visa sidan som referens, om vi inte har kommit överens om något annat.
+        visa arbetet som referens, om vi inte har kommit överens om något annat.
       </p>
       <p>
         Typsnitt, bilder från bildbyråer, tillägg och andra tjänster från
@@ -125,7 +126,7 @@ function TermsEn() {
     <LegalPage
       lang="en"
       title="Terms and conditions"
-      intro={`These terms apply when you hire ${COMPANY.name}${COMPANY.orgNumber ? ` (company registration number ${COMPANY.orgNumber})` : `, run by ${COMPANY.owner},`} to create a website or for services such as hosting and support. If your quote or contract says something else, that takes precedence over these terms.`}
+      intro={`These terms apply when you hire ${COMPANY.name}${COMPANY.orgNumber ? ` (company registration number ${COMPANY.orgNumber})` : `, run by ${COMPANY.owner},`} to create a website, a logo or other design work, or for services such as hosting and support. If your quote or contract says something else, that takes precedence over these terms.`}
     >
       <p className="legal-note">
         This is a translation of our <Link to="/villkor">Swedish terms and conditions</Link>.
@@ -156,16 +157,17 @@ function TermsEn() {
       <h2>3. What we need from you</h2>
       <p>
         You are responsible for sending texts, images, logos and other material
-        for the site in time. You are also responsible for having the right to
+        for the assignment in time. You are also responsible for having the right to
         use the material. If the material is late, delivery may be postponed by
         the same amount of time.
       </p>
 
       <h2>4. Delivery and approval</h2>
       <p>
-        You get to see the site and give feedback before it is published. We
-        work on the site until you are happy, within what is included in the
-        quote. Once you have approved the site, we publish it.
+        You get to see the site or the design and give feedback before it is
+        published or delivered. We work on it until you are happy, within what
+        is included in the quote. Once you have approved it, we publish or
+        deliver it.
       </p>
 
       <h2>5. Who owns what</h2>
@@ -173,7 +175,7 @@ function TermsEn() {
         Once the full amount has been paid, you have the full right to use the
         website, the design and the content we have made for you. We may reuse
         general technical solutions and pieces of code in other assignments. We
-        may also show the site as a reference, unless we have agreed otherwise.
+        may also show the work as a reference, unless we have agreed otherwise.
       </p>
       <p>
         Fonts, stock images, plugins and other third-party services follow

@@ -26,7 +26,7 @@ const T = {
     demoIntro: 'Två demosidor för påhittade företag, byggda från grunden för att visa vad vi kan göra för ditt.',
     demos: [
       { to: '/exempel/gyllene-kupan', name: 'Gyllene Kupan', type: 'Webbutik för en bigård',
-        text: 'Varm design kring honungen. Produkter med filter, kundvagn och fri frakt-mätare.', tags: ['E-handel', 'Kundvagn', 'Video'] },
+        text: 'Varm design kring honungen. Produkter med filter, kundvagn och en mätare för fri frakt.', tags: ['E-handel', 'Kundvagn', 'Video'] },
       { to: '/exempel/nordsax', name: 'Nordsax', type: 'Barbershop',
         text: 'Svart och mässing med prislista, team och en bokning där kunden väljer tjänst, barberare och tid.', tags: ['Onlinebokning', 'Prislista', 'Video'] },
     ],

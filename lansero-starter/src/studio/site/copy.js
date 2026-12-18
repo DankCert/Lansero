@@ -10,7 +10,7 @@ export const COPY = {
     web: {
       label: 'Hemsidor', h2: 'En hemsida som bara ditt företag har.',
       p: 'Vi designar och bygger varje sida för hand, från första skiss till färdig sida. Du vet vad det kostar innan vi börjar, och vi är inte klara förrän du är nöjd.',
-      facts: [['4 900 kr', 'Du betalar en gång och sidan är din.'], ['499 kr/mån', 'Hosting, domän och ändringar ingår.'], ['Dygnet runt', 'Du når oss alla dagar när något behöver fixas.']],
+      facts: [['4 900 kr', 'Från-pris. Du betalar en gång och sidan är din.'], ['499 kr/mån', 'Hosting, domän och ändringar ingår.'], ['Dygnet runt', 'Du når oss alla dagar när något behöver fixas.']],
     },
     logos: {
       label: 'Logotyper och design', h2: 'Design av teamlogos.',
@@ -32,7 +32,7 @@ export const COPY = {
     about: {
       label: 'Om oss', h2: 'Om Lansero',
       ps: [
-        'Lansero är en designstudio som skräddarsyr hemsidor, logotyper och design efter varje kund. Vi utgår från ditt företag, dina kunder och vad det ska uppnå, och bygger därifrån. Inga färdiga mallar.',
+        'Lansero är en designstudio som skräddarsyr hemsidor, logotyper och design efter varje kund. Vi utgår från ditt företag, dina kunder och vad du vill uppnå, och bygger därifrån. Inga färdiga mallar.',
         'Du bestämmer själv hur mycket vi ska ta hand om. Vissa vill bara ha en hemsida. Andra vill att vi också sköter drift och support, och når oss dygnet runt när något behöver ändras. Oavsett vilket vet du vad det kostar innan vi börjar, och vi är inte klara förrän du är nöjd.',
         'Lansero leds av grundaren Kevin Khosravi, som kombinerar flera års erfarenhet av försäljning med en utbildning inom webbutveckling. Därför bygger vi sidor som gör det enkelt för dina kunder att förstå vad du erbjuder och att höra av sig.',
       ],
@@ -57,13 +57,13 @@ export const COPY = {
     nav: ['Websites', 'Logos', 'Work', 'About', 'Contact'],
     s1: 'We tailor-make',
     rot: ['websites', 'web shops', 'booking sites', 'logos'],
-    lead: 'Lansero is a design studio making websites, logos and graphic design by hand. No templates, no packages.',
+    lead: 'Lansero is a design studio making websites, logos and graphic design by hand. No templates, no off-the-shelf packages.',
     quote: 'Get a free quote',
     work: 'See our work',
     web: {
       label: 'Websites', h2: 'A website only your business has.',
       p: "We design and build every site by hand, from the first sketch to the finished site. You know the price before we start, and we're not done until you're happy.",
-      facts: [['4 900 SEK', 'You pay once and the site is yours.'], ['499 SEK/mo', 'Hosting, domain and changes included.'], ['Around the clock', 'You can reach us any day when something needs fixing.']],
+      facts: [['4 900 SEK', 'Starting price. You pay once and the site is yours.'], ['499 SEK/mo', 'Hosting, domain and changes included.'], ['Around the clock', 'You can reach us any day when something needs fixing.']],
     },
     logos: {
       label: 'Logos and design', h2: 'Team logo design.',
@@ -85,7 +85,7 @@ export const COPY = {
     about: {
       label: 'About', h2: 'About Lansero',
       ps: [
-        'Lansero is a design studio that tailor-makes websites, logos and design for every client. We start from your business, your customers and what it needs to achieve, and build from there. No ready-made templates.',
+        'Lansero is a design studio that tailor-makes websites, logos and design for every client. We start from your business, your customers and what you want to achieve, and build from there. No ready-made templates.',
         'You decide how much we take care of. Some only want a website. Others want us to handle hosting and support too, and reach us around the clock when something needs changing. Either way you know the price before we start, and we are not done until you are happy.',
         'Lansero is led by founder Kevin Khosravi, who combines several years of sales experience with an education in web development. That is why we build sites that make it easy for your customers to understand what you offer and to get in touch.',
       ],

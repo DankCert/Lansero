@@ -91,6 +91,7 @@ export function Overlay({ lang }) {
               </div>
             </div>
           </div>
+          <div className="scroll-hint" aria-hidden="true"><span>{lang === 'sv' ? 'Scrolla ner' : 'Scroll down'}</span><i /></div>
         </section>
         {/* scroll room for the flight; the world is the content */}
         <div className="track" style={{ height: `${TOTAL * 100}vh` }} aria-hidden="true" />
