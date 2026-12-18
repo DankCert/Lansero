@@ -91,7 +91,20 @@ export default {
     }
     if (url.pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404)
 
-    const res = await env.ASSETS.fetch(request)
+    // /404 is the error page itself: answer with a real 404, never "200 OK", so Google drops it.
+    const errorPage = /^\/404(\.html)?$/.test(url.pathname)
+    const res = await env.ASSETS.fetch(errorPage ? new Request(new URL('/__not-found__', url), request) : request)
+
+    // The asset server tidies /page/ and /page.html with a temporary 307. Make it permanent,
+    // so Google moves any old link value to the clean address instead of keeping both.
+    if (res.status === 307 || res.status === 308) {
+      const to = new URL(res.headers.get('Location') || '/', url)
+      if (to.origin === url.origin) {
+        if (!to.search) to.search = url.search
+        return new Response(null, { status: 301, headers: { Location: to.pathname + to.search, ...PAGE_HEADERS } })
+      }
+    }
+
     const out = new Response(res.body, res)
     for (const [k, v] of Object.entries(PAGE_HEADERS)) out.headers.set(k, v)
     // Hashed file names never change content, so a found file may be kept for a year.
