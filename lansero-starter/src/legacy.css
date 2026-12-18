@@ -1,0 +1,54 @@
+:root {
+  --color-bg: #EEE4C1;
+  --color-bg-soft: #E3D7AE;
+  --color-ink: #151714;
+  --color-ink-muted: #56594F;
+  --color-line: rgba(21, 23, 20, 0.13);
+  --color-line-strong: rgba(21, 23, 20, 0.3);
+  --color-accent: #1F4A33;
+  --color-error: #A8321F;
+  --btn-bg: #151714;
+  --btn-fg: #EEE4C1;
+  --color-black: #14140F;
+  --color-white: #FFFFFF;
+  --radius-sheet: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 128px;
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+}
+
+
+/* The demo sites (Gyllene Kupan, Nordsax) were built on the old site's base styles.
+   They keep them here, scoped to .legacy, so the new design does not change them. */
+.legacy {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+:where(.legacy) ::selection { background: var(--color-accent); color: var(--color-bg); }
+:where(.legacy) img { max-width: 100%; display: block; }
+:where(.legacy) button { font-family: inherit; }
+:where(.legacy) :is(h1, h2, h3) { font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.05; }
+:where(.legacy) h1 { font-weight: 800; }
+:where(.legacy) h2 { font-weight: 700; font-size: clamp(2.1rem, 4.4vw, 3.4rem); }
+:where(.legacy) h3 { font-weight: 700; font-size: clamp(1.2rem, 2vw, 1.45rem); letter-spacing: -0.015em; }
+:where(.legacy) p { max-width: 62ch; }
+@media (prefers-reduced-motion: reduce) {
+  :where(.legacy) *, :where(.legacy) *::before, :where(.legacy) *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

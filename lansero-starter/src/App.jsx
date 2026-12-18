@@ -1,8 +1,10 @@
 import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+import { SiteNav, SiteFooter } from './studio/site/chrome.jsx'
+import { input } from './studio/engine/input.js'
 import HomePage from './pages/HomePage'
+import WebDesignPage from './pages/WebDesignPage'
+import LogosPage from './pages/LogosPage'
 import ServicesPage from './pages/ServicesPage'
 import PricingPage from './pages/PricingPage'
 import AboutPage from './pages/AboutPage'
@@ -17,6 +19,8 @@ import { ROUTES } from './routes'
 
 const PAGES = {
   '/': HomePage,
+  '/webbdesign': WebDesignPage,
+  '/logotyper': LogosPage,
   '/tjanster': ServicesPage,
   '/pris': PricingPage,
   '/om-oss': AboutPage,
@@ -35,6 +39,7 @@ function ScrollManager() {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView()
     } else {
+      input.lenis?.scrollTo(0, { immediate: true, force: true })
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
   }, [pathname, hash])
@@ -45,21 +50,43 @@ function ScrollManager() {
 export default function App() {
   const { pathname } = useLocation()
   const isDemo = ROUTES.some((r) => r.demo && r.path === pathname)
+  const isHome = pathname === '/'
 
-  return (
-    <div className="page">
-      <ScrollManager />
-      {!isDemo && <Navbar />}
-      <main>
+  if (isDemo) {
+    return (
+      <div className="legacy">
+        <ScrollManager />
         <Routes>
-          {ROUTES.map(({ path }) => {
+          {ROUTES.filter((r) => r.demo).map(({ path }) => {
             const Page = PAGES[path]
             return <Route key={path} path={path} element={<Page />} />
           })}
-          <Route path="*" element={<NotFoundPage />} />
         </Routes>
-      </main>
-      {!isDemo && <Footer />}
-    </div>
+      </div>
+    )
+  }
+
+  const routes = (
+    <Routes>
+      {ROUTES.filter((r) => !r.demo).map(({ path }) => {
+        const Page = PAGES[path]
+        return <Route key={path} path={path} element={<Page />} />
+      })}
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  )
+
+  // the home page brings its own menu, main and footer; every other page shares them
+  return (
+    <>
+      <ScrollManager />
+      {isHome ? routes : (
+        <>
+          <SiteNav />
+          <main className="pg">{routes}</main>
+          <SiteFooter />
+        </>
+      )}
+    </>
   )
 }

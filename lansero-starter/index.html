@@ -4,48 +4,72 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>document.documentElement.classList.add('js')</script>
-    <title>Lansero | Skräddarsydda hemsidor</title>
-    <meta name="description" content="Lansero i Norrköping skräddarsyr hemsidor efter ditt företag, utan mallar. Från 4 900 kr. Lägg till hosting, support, SEO eller e-handel efter behov." />
+    <title>Lansero | Webbdesign, hemsidor och logotyper</title>
+    <meta name="description" content="Lansero är en designstudio som skräddarsyr hemsidor och gör logotyper och grafisk design för företag i hela Sverige. Hemsida från 4 900 kr, ingen mall." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://lansero.se/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0F1110" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="sv_SE" />
     <meta property="og:site_name" content="Lansero" />
-    <meta property="og:title" content="Lansero | Skräddarsydda hemsidor" />
-    <meta property="og:description" content="Lansero i Norrköping skräddarsyr hemsidor efter ditt företag, utan mallar. Från 4 900 kr. Lägg till hosting, support, SEO eller e-handel efter behov." />
+    <meta property="og:title" content="Lansero | Webbdesign, hemsidor och logotyper" />
+    <meta property="og:description" content="Lansero är en designstudio som skräddarsyr hemsidor och gör logotyper och grafisk design för företag i hela Sverige. Hemsida från 4 900 kr, ingen mall." />
     <meta property="og:url" content="https://lansero.se/" />
     <meta property="og:image" content="https://lansero.se/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Lansero – Vi skapar skräddarsydda hemsidor" />
+    <meta property="og:image:alt" content="Lansero, designstudio för webbdesign, hemsidor och logotyper" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "ProfessionalService",
-        "name": "Lansero",
-        "url": "https://lansero.se/",
-        "email": "kontakt@lansero.se",
-        "telephone": "+46737897774",
-        "description": "Lansero i Norrköping skräddarsyr hemsidor efter ditt företag, utan mallar. Från 4 900 kr. Lägg till hosting, support, SEO eller e-handel efter behov.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Norrköping",
-          "addressCountry": "SE"
-        },
-        "founder": {
-          "@type": "Person",
-          "name": "Kevin Khosravi"
-        },
-        "priceRange": "Från 4 900 kr",
-        "areaServed": "SE",
-        "knowsLanguage": "sv"
+        "@graph": [
+          {
+            "@type": "ProfessionalService",
+            "@id": "https://lansero.se/#lansero",
+            "name": "Lansero",
+            "url": "https://lansero.se/",
+            "logo": "https://lansero.se/icon-512.png",
+            "image": "https://lansero.se/og-image.jpg",
+            "email": "kontakt@lansero.se",
+            "telephone": "+46737897774",
+            "description": "Lansero är en designstudio som skräddarsyr hemsidor och gör logotyper och grafisk design för företag i hela Sverige. Hemsida från 4 900 kr, ingen mall.",
+            "founder": { "@type": "Person", "name": "Kevin Khosravi" },
+            "priceRange": "Från 4 900 kr",
+            "address": { "@type": "PostalAddress", "addressCountry": "SE" },
+            "areaServed": { "@type": "Country", "name": "Sverige" },
+            "knowsLanguage": ["sv", "en"],
+            "knowsAbout": ["Webbdesign", "Hemsidor", "Webbutveckling", "Logotyper", "Grafisk design", "3D och animation", "SEO", "E-handel"],
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Tjänster",
+              "itemListElement": [
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Skräddarsydd hemsida", "url": "https://lansero.se/webbdesign" },
+                  "priceSpecification": { "@type": "PriceSpecification", "minPrice": 4900, "priceCurrency": "SEK" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Hosting och support" },
+                  "priceSpecification": { "@type": "UnitPriceSpecification", "price": 499, "priceCurrency": "SEK", "unitText": "månad" } },
+                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Logotyper och grafisk design", "url": "https://lansero.se/logotyper" } }
+              ]
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://lansero.se/#website",
+            "url": "https://lansero.se/",
+            "name": "Lansero",
+            "inLanguage": "sv-SE",
+            "publisher": { "@id": "https://lansero.se/#lansero" }
+          }
+        ]
       }
     </script>
+    <!--page-jsonld-->
   </head>
   <body>
     <div id="root"><!--app-html--></div>

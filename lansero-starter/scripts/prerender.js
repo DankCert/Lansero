@@ -29,6 +29,8 @@ function buildPage(meta, url) {
   html = setAttr(html, /(<meta property="og:title" content=")[^"]*(")/, meta.title)
   html = setAttr(html, /(<meta property="og:description" content=")[^"]*(")/, meta.description)
   html = setAttr(html, /(<meta property="og:url" content=")[^"]*(")/, pageUrl)
+  const ld = meta.jsonLd ? `<script type="application/ld+json">${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>` : ''
+  html = html.replace('<!--page-jsonld-->', ld)
   html = meta.noindex
     ? html.replace(/\s*<link rel="canonical"[^>]*>/, '')
     : setAttr(html, /(<link rel="canonical" href=")[^"]*(")/, pageUrl)

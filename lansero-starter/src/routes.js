@@ -1,36 +1,59 @@
 // Every public page. The router, the prerendered HTML, useSeo and the generated
 // sitemap.xml all read this list, so a new page only needs to be added here and
 // in PAGES in App.jsx.
+import { WEB_FAQ, LOGO_FAQ, PRICE_FAQ } from './faq.js'
+
+const faqLd = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+})
+
 export const ROUTES = [
   {
     path: '/',
     priority: 1.0,
-    title: 'Lansero | Skräddarsydda hemsidor',
-    description: 'Lansero i Norrköping skräddarsyr hemsidor efter ditt företag, utan mallar. Från 4 900 kr. Lägg till hosting, support, SEO eller e-handel efter behov.',
+    title: 'Lansero | Webbdesign, hemsidor och logotyper',
+    description: 'Lansero är en designstudio som skräddarsyr hemsidor och gör logotyper och grafisk design för företag i hela Sverige. Hemsida från 4 900 kr, ingen mall.',
+  },
+  {
+    path: '/webbdesign',
+    priority: 0.9,
+    title: 'Webbdesign och skräddarsydda hemsidor | Lansero',
+    description: 'Webbdesign för företag i hela Sverige. Lansero designar och bygger hemsidor för hand: snabba, mobilanpassade och byggda för Google. Från 4 900 kr.',
+    jsonLd: faqLd(WEB_FAQ),
+  },
+  {
+    path: '/logotyper',
+    priority: 0.8,
+    title: 'Logotyper och grafisk design | Lansero',
+    description: 'Logotyper, teamlogos, maskotar och grafik för esportlag, streamers och företag, i 3D och animation om du vill. Fast pris innan vi börjar.',
+    jsonLd: faqLd(LOGO_FAQ),
   },
   {
     path: '/tjanster',
     priority: 0.9,
-    title: 'Tjänster | Lansero',
-    description: 'Skräddarsydda hemsidor från 4 900 kr, hosting och support för 499 kr/mån, SEO och e-handel. Så går det till när Lansero bygger din hemsida.',
+    title: 'Tjänster: hemsidor, logotyper och design | Lansero',
+    description: 'Skräddarsydda hemsidor från 4 900 kr, hosting och support för 499 kr/mån, SEO, e-handel, logotyper och 3D. Så går det till när Lansero bygger din hemsida.',
   },
   {
     path: '/pris',
     priority: 0.9,
-    title: 'Pris | Lansero',
-    description: 'Hemsida från 4 900 kr som engångskostnad. Hosting och support för 499 kr/mån utan bindningstid. Inga fasta paket.',
+    title: 'Pris för hemsida från 4 900 kr | Lansero',
+    description: 'Hemsida från 4 900 kr som engångskostnad. Hosting och support för 499 kr/mån utan bindningstid. Inga fasta paket, fast pris innan vi börjar.',
+    jsonLd: faqLd(PRICE_FAQ),
   },
   {
     path: '/om-oss',
     priority: 0.7,
     title: 'Om oss | Lansero',
-    description: 'Lansero är en webbyrå som bygger varje hemsida för hand, utan mallar. Grundad av Kevin Khosravi.',
+    description: 'Lansero är en designstudio som bygger hemsidor, logotyper och design för hand, utan mallar. Grundad av Kevin Khosravi.',
   },
   {
     path: '/exempel',
     priority: 0.8,
-    title: 'Exempel | Lansero',
-    description: 'Demosidor byggda av Lansero: en webbutik för en bigård med kundvagn och en barbershop med onlinebokning.',
+    title: 'Arbeten och exempel | Lansero',
+    description: 'Hemsidor, appar och spel byggda av Lansero: Zenith Esports, RättLön, Sniper League och demosidor med webbutik och onlinebokning.',
   },
   {
     path: '/exempel/gyllene-kupan',
