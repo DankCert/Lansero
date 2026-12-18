@@ -5,7 +5,8 @@
 import { Fragment, useEffect, useState } from 'react'
 import { COPY } from './copy.js'
 import { MAIL, TEL, TEL_HREF, DISCORD, WORK_URLS, Icon, ContactSheet } from './contact.jsx'
-import { Menu, FootLinks } from './chrome.jsx'
+import { Menu, FootLinks, LangSwitch } from './chrome.jsx'
+import { pathIn } from '../../paths.js'
 import { Link } from 'react-router-dom'
 import { input, ss, startInput } from '../engine/input.js'
 import { PANEL_SIDE, STOPS, T, DW, stopAt, scrollToU } from './scroll.js'
@@ -22,11 +23,12 @@ const Fade = ({ i, as: Tag = 'div', className = '', children, ...rest }) => (
   <Tag className={'fd ' + className} style={{ '--i': i }} {...rest}>{children}</Tag>
 )
 
-export function Overlay({ lang, setLang }) {
+export function Overlay({ lang }) {
   const [rot, setRot] = useState(0)
   const [end, setEnd] = useState(false)
   const [sheet, setSheet] = useState(false)
   const t = COPY[lang]
+  const to = p => pathIn(lang, p)
   const openSheet = () => setSheet(true)
 
   useEffect(() => { const id = setInterval(() => setRot(r => r + 1), 2600); return () => clearInterval(id) }, [])
@@ -70,11 +72,9 @@ export function Overlay({ lang, setLang }) {
         <a className="brand" href="#top" onClick={e => { e.preventDefault(); goTo(0) }}>Lansero</a>
         <nav className="links" aria-label={lang === 'sv' ? 'Huvudmeny' : 'Main menu'}>{t.nav.map((n, i) => link(i + 1, n))}</nav>
         <div className="r">
-          <button className="lang" onClick={() => setLang(lang === 'sv' ? 'en' : 'sv')} aria-label="Byt språk / Switch language">
-            <span className={lang === 'sv' ? 'on' : ''}>SV</span> / <span className={lang === 'en' ? 'on' : ''}>EN</span>
-          </button>
+          <LangSwitch replace keepScroll />
           <button className="btn sm" onClick={openSheet}>{t.cta}</button>
-          <Menu lang={lang} />
+          <Menu />
         </div>
       </header>
 
@@ -102,7 +102,7 @@ export function Overlay({ lang, setLang }) {
         <h2><Rise text={t.web.h2} i0={1} /></h2>
         <Fade i={7} as="p" className="body">{t.web.p}</Fade>
         <div className="facts">{t.web.facts.map(([n, d], j) => <Fade i={9 + j} key={n}><b>{n}</b><span>{d}</span></Fade>)}</div>
-        <Fade i={12} as={Link} className="link more-link" to="/webbdesign">{t.readWeb}</Fade>
+        <Fade i={12} as={Link} className="link more-link" to={to('/webbdesign')}>{t.readWeb}</Fade>
       </section>
 
       <section className={'panel ' + PANEL_SIDE[2]} data-k="2" id="logotyper">
@@ -110,7 +110,7 @@ export function Overlay({ lang, setLang }) {
         <h2><Rise text={t.logos.h2} i0={1} /></h2>
         <Fade i={6} as="p" className="body">{t.logos.p}</Fade>
         <div className="facts">{t.logos.facts.map(([n, d], j) => <Fade i={8 + j} key={n}><b>{n}</b><span>{d}</span></Fade>)}</div>
-        <Fade i={11} as={Link} className="link more-link" to="/logotyper">{t.readLogos}</Fade>
+        <Fade i={11} as={Link} className="link more-link" to={to('/logotyper')}>{t.readLogos}</Fade>
       </section>
 
       <section className={'panel ' + PANEL_SIDE[3]} data-k="3" id="arbeten">
@@ -125,7 +125,7 @@ export function Overlay({ lang, setLang }) {
             </Fade>
           ))}
         </div>
-        <Fade i={10} as={Link} className="link more-link" to="/exempel">{t.allWork}</Fade>
+        <Fade i={10} as={Link} className="link more-link" to={to('/exempel')}>{t.allWork}</Fade>
       </section>
 
       <section className={'panel about ' + PANEL_SIDE[4]} data-k="4" id="om-oss">
@@ -133,7 +133,7 @@ export function Overlay({ lang, setLang }) {
         <h2><Rise text={t.about.h2} i0={1} /></h2>
         {t.about.ps.map((p, j) => <Fade i={4 + j} as="p" className={'body' + (j === 1 ? ' more' : '')} key={j}>{p}</Fade>)}
         <Fade i={7} as="p" className="sign"><b>{t.about.name}</b><span>{t.about.role}</span></Fade>
-        <Fade i={8} as={Link} className="link more-link" to="/om-oss">{t.readAbout}</Fade>
+        <Fade i={8} as={Link} className="link more-link" to={to('/om-oss')}>{t.readAbout}</Fade>
       </section>
 
       <section className={'end' + (end ? ' on' : '')} id="kontakt">
@@ -152,7 +152,7 @@ export function Overlay({ lang, setLang }) {
             </div>
           </div>
         </div>
-        <FootLinks lang={lang} />
+        <FootLinks />
         <footer className="foot">
           <span>© {new Date().getFullYear()} Lansero</span>
           <span>{lang === 'sv' ? 'Designstudio för hemsidor, logotyper och grafisk design' : 'Design studio for websites, logos and graphic design'}</span>

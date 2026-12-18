@@ -22,3 +22,26 @@ export const PRICE_FAQ = [
   ['Måste jag ha hosting hos er?', 'Nej. Du kan köpa bara hemsidan. Hosting och support väljer du till om du vill att vi sköter driften.'],
   ['Hur vet jag vad min hemsida kostar?', 'Du berättar vad du behöver och får ett fast pris innan vi börjar. Samtalet och prisförslaget är gratis.'],
 ]
+
+export const WEB_FAQ_EN = [
+  ['How much does a website cost?', 'A website costs from 4 900 SEK as a one-off payment. The price depends on what your site needs, and you get a fixed price before we start. Hosting and support cost 499 SEK a month with no lock-in period.'],
+  ['How long does it take to build a website?', 'It depends on the size of the site. You get a timeline together with the quote, and we only start once you have said yes.'],
+  ['Do you use ready-made templates?', 'No. Every site is designed and built by hand, from the first sketch to the finished site. That is why your site does not look like anyone else’s.'],
+  ['Will you help me show up on Google?', 'Yes. Every site is built so Google can read it, with page titles, descriptions and a sitemap. If you want to rank higher you can add SEO, where we start from what your customers search for.'],
+  ['Can I change the site afterwards?', 'Yes. Changes are included with hosting and support, so you email us what you want changed and we take care of it.'],
+  ['Do you work with businesses all over Sweden?', 'Yes. We work remotely, so it does not matter where in Sweden your business is. Everything is handled by email, phone or Discord, in Swedish or English.'],
+]
+
+export const LOGO_FAQ_EN = [
+  ['How much does a logo cost?', 'It depends on what you need, for example whether the logo is a mascot or a wordmark and whether you want it in 3D. Tell us what you need and you get a fixed price before we start.'],
+  ['Which files do I get?', 'The logo in every format you need, from profile picture to banner, with a transparent background.'],
+  ['Can you animate my logo?', 'Yes. We make the logo in 3D and animation for intros, streams and social media.'],
+  ['Do you make graphics for Discord and streams?', 'Yes. Emojis, banners and overlays in the same style as the logo, so everything fits together.'],
+]
+
+export const PRICE_FAQ_EN = [
+  ['Is there a lock-in period?', 'No. Hosting and support have no lock-in period, only one month’s notice.'],
+  ['What is included in 499 SEK a month?', 'Hosting and domain, an SSL certificate, support around the clock every day, and changes to the site.'],
+  ['Do I have to host the site with you?', 'No. You can buy just the website. Hosting and support are an option if you want us to run the site for you.'],
+  ['How do I know what my website will cost?', 'You tell us what you need and get a fixed price before we start. The call and the quote are free.'],
+]

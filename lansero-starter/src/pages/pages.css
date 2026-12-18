@@ -152,6 +152,7 @@ html.menu-open{overflow:hidden}
 .legal-body ul{margin-top:14px;padding-left:20px;display:grid;gap:8px}
 .legal-body a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .legal-body a:hover{color:var(--y)}
+.legal-body .legal-note{font-size:14px;color:var(--mute);margin-top:24px}
 
 /* ---------- footer ---------- */
 .site-foot{margin-top:clamp(120px,14vw,200px);border-top:1px solid var(--line);padding-top:64px;overflow:hidden}
@@ -163,6 +164,8 @@ html.menu-open{overflow:hidden}
 .sf-nav div{display:flex;flex-direction:column;gap:10px}
 .sf-nav a{color:var(--soft);font-size:15px;transition:color .2s var(--ease);width:fit-content}
 .sf-nav a:hover{color:var(--ink)}
+.sf-nav .sf-lang{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--mute);margin-top:4px}
+.sf-nav .sf-lang .on{color:var(--ink)}
 .sf-word{font-family:var(--display);font-weight:600;font-size:23.2vw;line-height:.74;letter-spacing:-.05em;text-align:center;
   white-space:nowrap;margin:clamp(56px,8vw,112px) 0 0;transform:translateY(5%);user-select:none}
 .site-foot .foot{position:relative;background:var(--bg)}

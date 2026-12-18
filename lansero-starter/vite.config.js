@@ -5,9 +5,12 @@ import { SITE_URL } from './src/siteConfig.js'
 
 function buildSitemap() {
   const lastmod = new Date().toISOString().slice(0, 10)
-  const urls = ROUTES.filter((r) => r.sitemap !== false).map(({ path, priority }) => [
+  const alt = (twins) => (twins ? [['sv', twins.sv], ['en', twins.en], ['x-default', twins.sv]] : [])
+    .map(([hl, p]) => `    <xhtml:link rel="alternate" hreflang="${hl}" href="${SITE_URL}${p}"/>`)
+  const urls = ROUTES.filter((r) => r.sitemap !== false && !r.noindex).map(({ path, priority, twins }) => [
     '  <url>',
     `    <loc>${SITE_URL}${path}</loc>`,
+    ...alt(twins),
     `    <lastmod>${lastmod}</lastmod>`,
     `    <priority>${priority.toFixed(1)}</priority>`,
     '  </url>',
@@ -15,7 +18,7 @@ function buildSitemap() {
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
     ...urls,
     '</urlset>',
     '',

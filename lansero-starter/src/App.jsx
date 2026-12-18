@@ -16,6 +16,7 @@ import ExamplesPage from './pages/ExamplesPage'
 import HoneyDemo from './demos/honung/HoneyDemo'
 import BarberDemo from './demos/nordsax/BarberDemo'
 import { ROUTES } from './routes'
+import { EN_PATH, langOf } from './paths'
 
 const PAGES = {
   '/': HomePage,
@@ -31,11 +32,14 @@ const PAGES = {
   '/integritetspolicy': PrivacyPage,
   '/villkor': TermsPage,
 }
+// the English twins are the same pages; they read their language from the address
+for (const [sv, en] of Object.entries(EN_PATH)) PAGES[en] = PAGES[sv]
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, state } = useLocation()
 
   useEffect(() => {
+    if (state?.keepScroll) return // the language switch on the home page keeps your place
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView()
     } else {
@@ -50,7 +54,8 @@ function ScrollManager() {
 export default function App() {
   const { pathname } = useLocation()
   const isDemo = ROUTES.some((r) => r.demo && r.path === pathname)
-  const isHome = pathname === '/'
+  const isHome = pathname === '/' || pathname === '/en'
+  const sv = langOf(pathname) === 'sv'
 
   if (isDemo) {
     return (
@@ -82,7 +87,7 @@ export default function App() {
       <ScrollManager />
       {isHome ? routes : (
         <>
-          <a className="skip" href="#main">Hoppa till innehållet</a>
+          <a className="skip" href="#main">{sv ? 'Hoppa till innehållet' : 'Skip to content'}</a>
           <SiteNav />
           <main className="pg" id="main" tabIndex={-1}>{routes}</main>
           <SiteFooter />

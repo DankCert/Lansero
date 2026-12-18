@@ -20,9 +20,15 @@ function setAttr(html, pattern, value) {
   return html.replace(pattern, (_, before, after) => `${before}${escape(value)}${after}`)
 }
 
+const LOCALE = { sv: 'sv_SE', en: 'en_GB' }
+
 function buildPage(meta, url) {
   const pageUrl = SITE_URL + meta.path
+  const lang = meta.lang ?? 'sv'
   let html = template.replace('<!--app-html-->', render(url))
+  html = setAttr(html, /(<html lang=")[^"]*(")/, lang)
+  html = setAttr(html, /(<meta property="og:locale" content=")[^"]*(")/, LOCALE[lang])
+  if (lang === 'en') html = setAttr(html, /(<meta property="og:image:alt" content=")[^"]*(")/, 'Lansero, design studio for web design, websites and logos')
   html = html.replace(/<title>[^<]*<\/title>/, `<title>${escape(meta.title)}</title>`)
   html = setAttr(html, /(<meta name="description" content=")[^"]*(")/, meta.description)
   html = setAttr(html, /(<meta name="robots" content=")[^"]*(")/, meta.noindex ? 'noindex' : 'index, follow')
@@ -34,6 +40,12 @@ function buildPage(meta, url) {
   html = meta.noindex
     ? html.replace(/\s*<link rel="canonical"[^>]*>/, '')
     : setAttr(html, /(<link rel="canonical" href=")[^"]*(")/, pageUrl)
+  // the same page in the other language; Swedish is the default
+  if (meta.twins) {
+    const alt = [['sv', meta.twins.sv], ['en', meta.twins.en], ['x-default', meta.twins.sv]]
+      .map(([hl, p]) => `\n    <link rel="alternate" hreflang="${hl}" href="${SITE_URL}${p}" />`).join('')
+    html = html.replace(/(<link rel="canonical"[^>]*>)/, `$1${alt}`)
+  }
   return html
 }
 

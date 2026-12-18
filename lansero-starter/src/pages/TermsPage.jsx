@@ -1,11 +1,16 @@
 import { Link } from 'react-router-dom'
 import LegalPage from '../components/LegalPage'
 import useSeo from '../useSeo'
+import { useLang } from '../i18n'
 import { COMPANY, CONTACT } from '../siteConfig'
 
 export default function TermsPage() {
-  useSeo('/villkor')
+  const { lang, to } = useLang()
+  useSeo(to('/villkor'))
+  return lang === 'en' ? <TermsEn /> : <TermsSv />
+}
 
+function TermsSv() {
   return (
     <LegalPage
       title="Allmänna villkor"
@@ -110,6 +115,125 @@ export default function TermsPage() {
         Har du frågor om villkoren kan du mejla oss på{' '}
         <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. Hur vi hanterar
         personuppgifter står i vår <Link to="/integritetspolicy">integritetspolicy</Link>.
+      </p>
+    </LegalPage>
+  )
+}
+
+function TermsEn() {
+  return (
+    <LegalPage
+      lang="en"
+      title="Terms and conditions"
+      intro={`These terms apply when you hire ${COMPANY.name}${COMPANY.orgNumber ? ` (company registration number ${COMPANY.orgNumber})` : `, run by ${COMPANY.owner},`} to create a website or for services such as hosting and support. If your quote or contract says something else, that takes precedence over these terms.`}
+    >
+      <p className="legal-note">
+        This is a translation of our <Link to="/villkor">Swedish terms and conditions</Link>.
+        If the two versions differ, the Swedish version applies.
+      </p>
+
+      <h2>1. Quote and contract</h2>
+      <p>
+        Before we start, we go through what you need and send a quote with
+        what is included, the price and an approximate timeline. The contract
+        applies once you have accepted the quote in writing, for example by email.
+      </p>
+
+      <h2>2. Price and payment</h2>
+      <p>
+        The price is what we have agreed on in the quote. If you want to add
+        something that is not included, we give you a price for it first, and
+        we do no extra work without your approval.
+      </p>
+      <p>
+        The website is paid for as a one-off payment. Hosting and support are
+        paid for with a fixed monthly fee. Payment is made against an invoice,
+        on the payment terms stated in the quote and on the invoice. If payment
+        is late, we are entitled to charge interest on late payment under the
+        Swedish Interest Act and a statutory reminder fee.
+      </p>
+
+      <h2>3. What we need from you</h2>
+      <p>
+        You are responsible for sending texts, images, logos and other material
+        for the site in time. You are also responsible for having the right to
+        use the material. If the material is late, delivery may be postponed by
+        the same amount of time.
+      </p>
+
+      <h2>4. Delivery and approval</h2>
+      <p>
+        You get to see the site and give feedback before it is published. We
+        work on the site until you are happy, within what is included in the
+        quote. Once you have approved the site, we publish it.
+      </p>
+
+      <h2>5. Who owns what</h2>
+      <p>
+        Once the full amount has been paid, you have the full right to use the
+        website, the design and the content we have made for you. We may reuse
+        general technical solutions and pieces of code in other assignments. We
+        may also show the site as a reference, unless we have agreed otherwise.
+      </p>
+      <p>
+        Fonts, stock images, plugins and other third-party services follow
+        their own licences and terms.
+      </p>
+
+      <h2>6. Hosting and support</h2>
+      <p>
+        Hosting and support is an option with a fixed monthly fee stated in the
+        quote. There is no lock-in period. The notice period is one month from
+        the day we receive your notice. If you want to move the site to another
+        web host, we will help you do it.
+      </p>
+      <p>
+        With hosting and support you can reach us around the clock, every day.
+        We fix errors and make the changes to the site that are included in the
+        subscription. For larger additions, such as new features or an online
+        shop, we give you a price first.
+      </p>
+      <p>
+        We use suppliers to run the sites and cannot be held responsible for
+        outages on their side, but we will help you solve the problem if
+        something happens.
+      </p>
+
+      <h2>7. Liability</h2>
+      <p>
+        We do our best to make sure everything works, but we are not liable for
+        indirect damage such as lost sales or lost profit. Our liability is
+        limited to the amount you have paid for the assignment. If you are a
+        consumer, you also have the rights the law gives you, and these terms
+        do not limit them.
+      </p>
+
+      <h2>8. If you want to cancel</h2>
+      <p>
+        You can cancel an ongoing assignment. You then pay for the work done up
+        to that point.
+      </p>
+
+      <h2>9. Circumstances beyond our control</h2>
+      <p>
+        Neither of us is responsible for delays caused by things we cannot
+        influence, for example war, natural disasters, decisions by authorities
+        or major outages at suppliers.
+      </p>
+
+      <h2>10. Disputes</h2>
+      <p>
+        Swedish law applies. If we disagree, we first try to solve it together.
+        If that is not possible, the dispute is settled by a Swedish general
+        court. If you are a consumer, you can also turn to the Swedish National
+        Board for Consumer Disputes (ARN).
+      </p>
+
+      <h2>11. Contact</h2>
+      <p>
+        If you have questions about the terms, you can email us at{' '}
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. How we handle
+        personal data is described in our <Link to="/en/privacy">privacy policy</Link>.
       </p>
     </LegalPage>
   )

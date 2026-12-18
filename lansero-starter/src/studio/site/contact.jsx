@@ -46,7 +46,7 @@ export function ContactForm({ f, firstRef, idPrefix = 'c' }) {
   if (status === 'sent') return <p className="done" role="status">{f.sent}</p>
   return (
     <form className="cform" onSubmit={submit}>
-      <div className="hp" aria-hidden="true"><label htmlFor={id('website')}>Lämna tomt</label><input id={id('website')} name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={change} /></div>
+      <div className="hp" aria-hidden="true"><label htmlFor={id('website')}>{f.hp}</label><input id={id('website')} name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={change} /></div>
       <div className="field"><label htmlFor={id('name')}>{f.name}</label><input ref={firstRef} id={id('name')} name="name" autoComplete="name" required maxLength={100} value={form.name} onChange={change} /></div>
       <div className="field"><label htmlFor={id('email')}>{f.email}</label><input id={id('email')} name="email" type="email" autoComplete="email" required maxLength={200} value={form.email} onChange={change} /></div>
       <div className="field"><label htmlFor={id('phone')}>{f.phone}</label><input id={id('phone')} name="phone" type="tel" autoComplete="tel" maxLength={40} value={form.phone} onChange={change} /></div>
