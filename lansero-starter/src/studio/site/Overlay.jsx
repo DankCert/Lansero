@@ -83,13 +83,6 @@ export function Overlay({ lang }) {
           <h1 className="sr">{lang === 'sv' ? 'Lansero, designstudio för webbdesign, skräddarsydda hemsidor och logotyper' : 'Lansero, design studio for web design, tailor-made websites and logos'}</h1>
           <div className="hero-bottom">
             <p className="state"><span>{t.s1}</span><span className="rot"><span key={word}>{word}</span></span></p>
-            <div className="hero-side">
-              <p className="lead">{t.lead}</p>
-              <div className="acts">
-                <button className="btn" onClick={openSheet}>{t.quote}</button>
-                <a className="link" href="#arbeten" onClick={e => { e.preventDefault(); goTo(3) }}>{t.work}</a>
-              </div>
-            </div>
           </div>
           <div className="scroll-hint" aria-hidden="true"><span>{lang === 'sv' ? 'Scrolla ner' : 'Scroll down'}</span><i /></div>
         </section>
