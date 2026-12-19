@@ -4,7 +4,7 @@
 import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { AdditiveBlending, BufferAttribute, BufferGeometry, Color } from 'three'
-import { input, TIME_SCALE } from './input.js'
+import { input, TIME_SCALE, introT } from './input.js'
 
 const vert = /* glsl */`
 attribute vec4 aRand;
@@ -68,7 +68,8 @@ export function Dust({ cfg, sample, mobile }) {
 
   useFrame((state, dt) => {
     const d = cfg.dust
-    t.current += dt * TIME_SCALE * d.speed
+    const k = 1 - introT(2.8)                      // the specks are stirred up as the camera flies in, then settle
+    t.current += dt * TIME_SCALE * d.speed * (1 + 3 * k * k)
     m.current[0] += (input.x - m.current[0]) * 0.12
     m.current[1] += (input.y - m.current[1]) * 0.12
     const h = state.gl.domElement.height

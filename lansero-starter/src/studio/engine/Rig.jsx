@@ -3,7 +3,9 @@
 import { useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Vector3 } from 'three'
-import { input, easeOut } from './input.js'
+import { input, introT } from './input.js'
+
+const UP = new Vector3(0, 1, 0)
 
 export function legAt(legs, u) {
   const i = Math.min(Math.max(Math.floor(u), 0), legs.length - 1)
@@ -11,7 +13,7 @@ export function legAt(legs, u) {
 }
 
 export function Rig({ cfg, world, mobile }) {
-  const cam = useMemo(() => new Vector3(), []), look = useMemo(() => new Vector3(), []), fwd = useMemo(() => new Vector3(), [])
+  const cam = useMemo(() => new Vector3(), []), look = useMemo(() => new Vector3(), []), fwd = useMemo(() => new Vector3(), []), off = useMemo(() => new Vector3(), [])
   const sw = useRef({ x: 0, y: 0 })
   useFrame(({ camera, scene }, dt) => {
     input.ps += (input.p - input.ps) * (1 - Math.exp(-dt * 4.5))
@@ -21,8 +23,15 @@ export function Rig({ cfg, world, mobile }) {
       leg.camera.getPoint(t, cam)
       ;(mobile && leg.targetMobile ? leg.targetMobile : leg.target).getPoint(t, look)
     }
-    const intro = input.ready ? easeOut((performance.now() - input.readyAt) / 1000 / world.intro.seconds) : 0
-    cam.z += world.intro.back * (1 - intro)
+    const ik = 1 - introT(world.intro.seconds)
+    if (ik > 0) {
+      // the way in: from further back, a little higher and turned around the glass
+      off.subVectors(cam, look)
+      const len = off.length() || 1
+      off.applyAxisAngle(UP, (world.intro.turn || 0) * ik).multiplyScalar((len + world.intro.back * ik) / len)
+      cam.copy(look).add(off)
+      cam.y += (world.intro.rise || 0) * ik
+    }
     const s = sw.current, k = cfg.camera.sway
     s.x += (input.x * k - s.x) * 0.04
     s.y += (input.y * k * 0.6 - s.y) * 0.04

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { CanvasTexture, SRGBColorSpace, Vector3 } from 'three'
-import { input, markReady, easeOut, ss } from './input.js'
+import { input, markReady, introT, ss } from './input.js'
 
 async function drawText(text) {
   try { await document.fonts.load('600 200px "Clash Display"') } catch (e) {}
@@ -28,12 +28,14 @@ export function Word({ text, position, quaternion, width, ready = false, fade = 
   const n = useMemo(() => new Vector3(0, 0, 1).applyQuaternion(quaternion), [quaternion])
   const tmp = useMemo(() => new Vector3(), [])
   useEffect(() => { let on = true; drawText(text).then(r => on && setT(old => { old?.tex.dispose(); return r })); return () => { on = false } }, [text])
-  useEffect(() => { if (t && ready) requestAnimationFrame(() => requestAnimationFrame(markReady)) }, [t, ready])
+  const drawn = useRef(0)
 
   useFrame(({ camera }) => {
+    // ready once the world has really drawn a couple of frames with this word in it
+    if (t && ready && drawn.current < 2 && ++drawn.current === 2) markReady()
     if (!mat.current) return
     const u = input.ps
-    const k = fade[0] < 0 ? (input.ready ? easeOut((performance.now() - input.readyAt - 250) / 1600) : 0) : ss(fade[0], fade[1], u)
+    const k = fade[0] < 0 ? introT(1.6, 1.05) : ss(fade[0], fade[1], u)
     const out = 1 - ss(fade[2], fade[3], u)
     const d = tmp.copy(camera.position).sub(position).dot(n)
     const near = Math.min(Math.max((d - 1.2) / 3.6, 0), 1)

@@ -89,6 +89,7 @@ export default defineConfig(({ isSsrBuild }) => ({
   // longer hashes than the default: file names from the deploy of 18 December change,
   // so no browser keeps a missing-file answer it cached for one of them
   build: isSsrBuild ? {} : {
+    manifest: true,
     rollupOptions: {
       output: {
         entryFileNames: 'assets/[name]-[hash:10].js',

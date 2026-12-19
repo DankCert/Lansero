@@ -17,6 +17,7 @@ import './studio/site/styles.css'
 import './pages/pages.css'
 import './legacy.css'
 import App from './App.jsx'
+import { PageTransition } from './studio/site/Transition.jsx'
 import { CF_ANALYTICS_TOKEN } from './siteConfig'
 
 if (import.meta.env.PROD && CF_ANALYTICS_TOKEN) {
@@ -31,6 +32,7 @@ const app = (
   <React.StrictMode>
     <BrowserRouter>
       <App />
+      <PageTransition />
     </BrowserRouter>
   </React.StrictMode>
 )

@@ -61,7 +61,7 @@ export function buildPath(mobile) {
     return [Math.cos(t) * q * r, z * r * 0.5, Math.sin(t) * q * r]
   }
 
-  return { orbit, glassAt, strips, sample, intro: { back: 4.5, seconds: 2.6 } }
+  return { orbit, glassAt, strips, sample, intro: { back: 2.4, seconds: 2.8, turn: 0.42, rise: 0.35 } }
 }
 
 /* ---------- the content of each stop ---------- */

@@ -6,7 +6,7 @@ import { MeshTransmissionMaterial } from '@react-three/drei'
 import { Color, Vector3 } from 'three'
 import { patchMorph } from './glsl.js'
 import { legAt } from './Rig.jsx'
-import { input, TIME_SCALE, easeOut, ss } from './input.js'
+import { input, TIME_SCALE, ss, introT } from './input.js'
 
 export function Glass({ cfg, path, mobile }) {
   const mesh = useRef(), mat = useRef()
@@ -46,11 +46,12 @@ export function Glass({ cfg, path, mobile }) {
       lift = mobile ? 0.55 * (1 - ss(0, 1, first)) : 0
       k = mobile ? 0.62 - 0.08 * first : 1
     }
-    const intro = input.ready ? easeOut((performance.now() - input.readyAt) / 2200) : 0
-    const sc = g.size * (0.6 + 0.4 * intro) * k
+    const intro = introT(2.4)
+    const sc = g.size * (0.78 + 0.22 * intro) * k
+    const spin = (1 - intro) * 1.2                 // it turns into place as it grows
     mesh.current.position.set(pos.x + st.mx * 0.25, pos.y + st.my * 0.15 + lift, pos.z)
     mesh.current.scale.setScalar(sc)
-    mesh.current.rotation.set(st.t * 0.07 - st.my * 0.5, st.t * 0.1 + st.mx * 0.8, 0)
+    mesh.current.rotation.set(st.t * 0.07 - st.my * 0.5, st.t * 0.1 + st.mx * 0.8 + spin, 0)
   })
 
   return (
@@ -59,7 +60,6 @@ export function Glass({ cfg, path, mobile }) {
       <MeshTransmissionMaterial
         ref={mat}
         samples={samples}
-        resolution={1024}
         backside={false}
         thickness={cfg.glass.thickness}
         chromaticAberration={cfg.glass.chroma}

@@ -14,7 +14,7 @@ import { Word } from './Word.jsx'
 import { startInput } from './input.js'
 import { TUNE } from './tune.js'
 
-export function World({ cfg, path, words, tiles, mobile, children }) {
+export function World({ cfg, path, words, tiles, mobile, letters = false, children }) {
   useEffect(() => { startInput() }, [])
   const three = useThree()
   useEffect(() => { if (TUNE || location.search.includes('debug')) window.__three = three }, [three])
@@ -38,7 +38,7 @@ export function World({ cfg, path, words, tiles, mobile, children }) {
       <Tiles items={tiles} />
       <Glass cfg={cfg} path={path} mobile={mobile} />
       {children}
-      <Post cfg={cfg} mobile={mobile} />
+      <Post cfg={cfg} mobile={mobile} letters={letters} />
     </>
   )
 }

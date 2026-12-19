@@ -13,6 +13,21 @@ const { render, ROUTES, NOT_FOUND, SITE_URL } = await import(
 
 const template = readFileSync(resolve(dist, 'index.html'), 'utf8')
 
+// start the 3D code a page will ask for once it runs, fetched while the page's own script
+// is still loading (the fonts are already preloaded by index.html)
+const manifest = JSON.parse(readFileSync(resolve(dist, '.vite/manifest.json'), 'utf8'))
+const chunkFiles = (key, seen = new Set()) => {
+  const c = manifest[key]
+  if (!c || seen.has(c.file)) return seen
+  seen.add(c.file)
+  for (const k of c.imports || []) if (!manifest[k]?.isEntry) chunkFiles(k, seen)
+  return seen
+}
+const preloadJs = (key) => [...chunkFiles(key)].map((f) => `\n    <link rel="modulepreload" crossorigin href="/${f}">`).join('')
+const PRELOAD_HOME = preloadJs('src/studio/HomeWorld.jsx')
+const PRELOAD_PAGE = preloadJs('src/studio/PageWorld.jsx')
+
+
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 function setAttr(html, pattern, value) {
@@ -46,6 +61,8 @@ function buildPage(meta, url) {
       .map(([hl, p]) => `\n    <link rel="alternate" hreflang="${hl}" href="${SITE_URL}${p}" />`).join('')
     html = html.replace(/(<link rel="canonical"[^>]*>)/, `$1${alt}`)
   }
+  const world = url === '/' || url === '/en' ? PRELOAD_HOME : url.startsWith('/exempel/') ? '' : PRELOAD_PAGE
+  if (world) html = html.replace('</head>', `${world}\n  </head>`)
   return html
 }
 
@@ -62,3 +79,4 @@ writeFileSync(resolve(dist, '404.html'), buildPage(NOT_FOUND, '/sidan-finns-inte
 console.log('prerendered 404 -> 404.html')
 
 rmSync(serverDir, { recursive: true, force: true })
+rmSync(resolve(dist, '.vite'), { recursive: true, force: true })   // the manifest was only for the preloads

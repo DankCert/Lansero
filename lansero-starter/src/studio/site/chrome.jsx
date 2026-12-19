@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { input } from '../engine/input.js'
 import { useLang } from '../../i18n.js'
-import { pathIn } from '../../paths.js'
+import { pathIn, langOf } from '../../paths.js'
 import { MAIL, TEL, TEL_HREF, DISCORD, Icon } from './contact.jsx'
 
 // every page, as [Swedish path, Swedish name, English name]
@@ -17,6 +17,13 @@ const NAV = [
 const LEGAL = [['/villkor', 'Allmänna villkor', 'Terms'], ['/integritetspolicy', 'Integritetspolicy', 'Privacy']]
 const inLang = (list, lang) => list.map(([p, sv, en]) => [pathIn(lang, p), lang === 'en' ? en : sv])
 export const pagesIn = (lang) => inLang(NAV, lang)
+const DEMOS = { '/exempel/gyllene-kupan': 'Gyllene Kupan', '/exempel/nordsax': 'Nordsax' }
+// a page's short name, for the page change
+export function pageName(path) {
+  const lang = langOf(path)
+  for (const [p, sv, en] of [...NAV, ...LEGAL]) if (pathIn(lang, p) === path) return lang === 'en' ? en : sv
+  return DEMOS[path] || 'Lansero'
+}
 
 /* SV / EN: the same page in the other language */
 export function LangSwitch({ className = 'lang', replace = false, keepScroll = false }) {

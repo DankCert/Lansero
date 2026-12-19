@@ -16,6 +16,12 @@ export const input = {
   touch: BROWSER && matchMedia('(pointer: coarse)').matches,   // a phone or tablet: no pointer to follow
   ready: false,        // set when the world has drawn its first real frame
   readyAt: 0,          // performance.now() when ready
+  hold: false,         // the home page's way in keeps the world's entrance waiting until it opens
+  shown: false,        // the world is in view: its entrance (fly in, grow, fade in) runs from shownAt
+  shownAt: 0,
+  chunk: false,        // the 3D code has arrived (for the loader's progress)
+  letters: null,       // the loader's word, handed to the glass pass for the way in
+  fxReady: false,      // the glass pass is up and drawing
   lenis: null,
 }
 
@@ -40,7 +46,19 @@ export function markReady() {
   if (input.ready) return
   input.ready = true
   input.readyAt = performance.now()
+  if (!input.hold) reveal()
 }
+
+export function reveal() {
+  if (input.shown) return
+  input.shown = true
+  input.shownAt = performance.now()
+}
+// the home loader holds the entrance while the name fills, then lets it go as the letters open
+export function holdIntro() { input.hold = true; input.ready = false; input.shown = false }
+export function releaseIntro() { input.hold = false; reveal() }
+// 0..1 through the world's entrance, eased; stays 0 until the world is shown
+export const introT = (seconds, delay = 0) => input.shown ? easeOut((performance.now() - input.shownAt) / 1000 / seconds - delay / seconds) : 0
 
 export const ss = (a, b, x) => { const t = Math.min(Math.max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t) }
 export const easeOut = t => 1 - Math.pow(1 - Math.min(Math.max(t, 0), 1), 4)
